@@ -10,6 +10,7 @@ import { ItemsProvider, useItemsContext } from "./contexts/ItemsContext";
 import ClickSpark from "./Shared/ClickSpark";
 import { OnlinePresenceProvider } from "./components/OnlinePresenceProvider";
 import GoogleAnalytics from "./components/GoogleAnalytics";
+import { HilltopAdsSlider } from "./components/HilltopAdsSlider";
 
 /* Lazy-loaded pages */
 const TradeCalculator = lazy(() =>
@@ -133,6 +134,7 @@ export const AppContent: React.FC = () => {
   };
 
   const isAdminPage = location.pathname === "/admin";
+  const isAdminArea = isAdminPage || location.pathname.startsWith("/admin/");
   const showSideAds = ['/', '/value-list', '/calculator', '/value-changes', '/trade-ads'].includes(location.pathname);
 
   return (
@@ -141,6 +143,7 @@ export const AppContent: React.FC = () => {
 
         {!isAdminPage && <Header />}
         {!isAdminPage && <GoogleAnalytics />}
+        {!isAdminArea && <HilltopAdsSlider />}
         {maintenanceMode && !isAdminPage && <MaintenancePopup />}
         {showSideAds && <SideAds />}
 
