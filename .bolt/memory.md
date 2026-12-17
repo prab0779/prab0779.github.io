@@ -2,25 +2,32 @@
 
 ## Product intent & audience
 
-- Project is a Vite + React (JSX, Tailwind, lucide-react) web app; specific product purpose not yet stated.
-- Site owner engaged in external site-verification: a verification meta tag was added to `index.html` for a third-party service, implying intent to deploy/claim the site on a hosting or search platform.
+- Public-facing multi-page site (Vite + React) that monetizes via third-party ads; inferred pages include home, value list, calculator, trade ads, privacy, terms, plus an admin dashboard.
+- Audience split: general public visitors (ad-supported) and an admin (ad-excluded).
+- Third-party site-verification meta tag exists in `index.html` (platform unknown), implying planned deployment/public claiming.
 
 ## Brand personality & voice
 
-- No project-specific brand direction inferred yet beyond global quality expectations (see `.bolt/prompt`).
+- No project-specific brand direction recorded; global quality expectations live in `.bolt/prompt`.
 
 ## Visual design & UX direction
 
-- Stack-driven defaults: Tailwind utility styling, lucide-react icons for logos, React hooks for state. No custom theme packages unless requested.
-- No project-specific palette, typography, or layout decisions recorded yet.
+- Tailwind utility styling, lucide-react icons, React hooks; no extra UI/icon packages unless requested.
+- Ads must never obstruct navigation, buttons, or trading controls; floating ad position is handled by the ad vendor (bottom-right, desktop and mobile).
+- Preserve existing page designs and functionality when adding cross-cutting features.
 
 ## Decisions, constraints & rationale
 
-- Meta verification tag added to homepage HTML (`index.html`) exactly as provided, with no other changes — a minimal-diff request honored deliberately.
-- Do not remove or alter this verification meta tag in future edits to the homepage HTML.
+- HilltopAds MultiTag Video Slider integrated via a dedicated ad component that injects the supplied script verbatim (never modify it), guarded so it loads exactly once across React navigation.
+- Slider enabled on all public routes; completely excluded from admin routes (anything under /admin).
+- Component renders nothing itself — zero impact on existing layout/design; vendor handles slider behavior and positioning.
+- Consent mechanism: component checks a local `adConsent` flag and hides ads when set to "denied"; a future cookie-consent banner can flip this flag. No consent banner implemented yet.
+- No additional ad formats or custom video players to be added.
+- Do not remove/alter the site-verification meta tag in `index.html`.
 
 ## Open questions & assumptions
 
-- A blank-page issue was previously reported and remains undiagnosed; unresolved — user hasn't confirmed whether it still reproduces.
-- Purpose of the verification tag (which platform/service) is unknown; assume site will be deployed and publicly claimed.
-- Actual product scope, pages, and audience still undefined beyond the current request.
+- Blank-page issue previously reported remains undiagnosed/unconfirmed.
+- Which platform the verification tag targets is unknown; assume public deployment.
+- Consent UX (cookie banner) not yet built — current gating relies on the `adConsent` flag only; GDPR/ePrivacy compliance may require a real opt-in flow.
+- Assumes public routes list stays in sync if new pages are added; admin exclusion is path-based (/admin).
